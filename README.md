@@ -68,4 +68,43 @@ Every First Class order arrives late. The operation isn't failing. **The deliver
 ![Profitability](02_profitability.png)
 
 ### 3. What I tested and ruled out
-- **Discounts:** about 20% of orders
+- **Discounts:** about 20% of orders lose money at *every* discount level from 0% to 25%. Discounting isn't the cause.
+- **Region:** margins are flat across all 5 markets (11.6–12.4%). Location isn't the cause.
+
+---
+
+## Recommendations
+
+1. **Reset shipping promises.** Change delivery promises to match real performance (First Class 2 days, Second Class 4 days). Most "late" orders become on-time immediately, with no operational cost.
+2. **Fix pricing on the top 10 loss-making products.** Audit pricing and cost-to-serve on these items first. It's the fastest path to recovering lost profit.
+3. **Re-price or improve Second Class shipping.** Lower its price, or speed up fulfillment so it beats Standard. That protects customer trust and the value of premium shipping.
+
+![Recommendations](03_recommendations.png)
+
+---
+
+## Limitations
+
+- DataCo is a public, partly synthetic dataset. A real company would have detailed cost data (freight, warehousing, returns) that this dataset lacks.
+- The data shows *which* products lose money, but not *why*. Product-level cost breakdowns would be the next thing to request.
+- "Late" is based on the dataset's own scheduled vs. actual shipping days, not on customer-reported delivery dates.
+
+## What I learned
+
+This was my first Power BI project. My first dataset didn't have any cost or profit data, so I had to switch to one that could actually answer the question. That taught me to check that the data fits the problem before building anything. I also learned that cleaning can change the story. Removing canceled orders took First Class from 95% late to 100% late, because canceled orders were never counted as late. On the technical side, CALCULATE was the function that made everything click, since it let me filter a measure to just the loss-making orders.
+
+## Tools
+
+Power BI Desktop · Power Query · DAX
+
+## Files
+
+| File | Description |
+|---|---|
+| `Supply_Chain_Cost_Optimization.pbix` | Power BI report file |
+| `Supply_Chain_Cost_Optimization.pdf` | PDF export of all 3 pages |
+| `*.png` | Dashboard screenshots |
+
+## Author
+
+**Caleb Jones** · Business Administration (Financial Analytics) · Raleigh-Durham, NC
